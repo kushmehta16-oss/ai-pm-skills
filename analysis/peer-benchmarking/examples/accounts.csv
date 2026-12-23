@@ -1,0 +1,10 @@
+name,segment,activation_rate,monthly_active_users,response_hours,conversion_rate
+Northfield,Large,31,4200,19,4.1
+Peer A,Large,38,3900,9,4.0
+Peer B,Large,42,5100,7,5.2
+Peer C,Large,29,3600,14,3.1
+Peer D,Large,35,4400,11,3.8
+Peer E,Large,47,6100,5,6.0
+Peer F,Large,33,2900,16,3.4
+Peer G,Small,51,800,4,6.3
+Peer H,Small,44,650,6,5.7

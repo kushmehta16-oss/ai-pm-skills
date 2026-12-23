@@ -1,0 +1,9 @@
+customer_id,plan,signup_month,monthly_spend,support_tickets,region,churned
+C001,Basic,2026-01,12.0,3,,1
+C002,Pro,2026-01,45.0,0,UK,0
+C003,Basic,2026-02,12.0,1,,0
+C004,Team,2026-02,120.5,2,UK,0
+C005,Basic,2026-02,12.0,5,,1
+C006,Pro,2026-03,45.0,1,India,0
+C007,Pro,2026-03,,4,,1
+C008,Team,2026-04,130.0,0,UK,0

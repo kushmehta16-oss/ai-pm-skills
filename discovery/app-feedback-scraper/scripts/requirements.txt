@@ -1,0 +1,4 @@
+praw
+google-play-scraper
+requests
+openpyxl

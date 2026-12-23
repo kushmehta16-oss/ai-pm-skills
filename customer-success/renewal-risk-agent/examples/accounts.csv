@@ -1,0 +1,7 @@
+account,arr,renewal_date,forecast,last_contact,open_escalations,champion_left
+Northfield,85000,2027-02-15,Commit,2026-12-10,1,no
+Eastbrook,60000,2027-03-01,Pipeline,2026-10-20,0,yes
+Westlake,42000,2027-01-31,Commit,2026-12-15,0,no
+Southmoor,30000,2027-04-10,Best Case,2026-12-01,0,no
+Hillcrest,95000,2027-11-30,Pipeline,2026-12-12,2,no
+Riverton,38000,2027-03-20,Commit,2026-12-18,0,no

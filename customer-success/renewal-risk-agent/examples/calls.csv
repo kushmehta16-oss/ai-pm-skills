@@ -1,0 +1,8 @@
+account,call_date,signal,severity,evidence,call_ref,product_need
+Northfield,2026-12-10,missing_feature,3,Field team works on paper without signal,call-101,Offline mode
+Northfield,2026-12-10,competitor,2,Has seen a demo from another supplier,call-101,
+Northfield,2026-11-12,low_value,2,Says updating records takes too long,call-088,Bulk editing
+Eastbrook,2026-10-20,low_value,2,New owner finds one-by-one edits too slow,call-071,Bulk editing
+Westlake,2026-12-15,positive,1,Wants to add a second department,call-104,
+Riverton,2026-12-18,missing_feature,2,Work stops when the connection drops,call-106,Offline mode
+Riverton,2026-08-01,pricing,3,Old pricing complaint outside the window,call-040,

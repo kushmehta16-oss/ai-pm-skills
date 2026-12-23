@@ -1,0 +1,10 @@
+competitor,capability,status,source_url,checked_on,note
+Us,Take card payments,yes,https://example.com/us/payments,2026-12-20,All plans
+Us,Send automatic reminders,partial,https://example.com/us/reminders,2026-12-20,One reminder only
+Us,Bill in several currencies,no,https://example.com/us/currencies,2026-12-20,Single currency
+Acme Invoices,Take card payments,no,https://example.com/acme/docs,2026-12-18,Bank transfer only
+Acme Invoices,Send automatic reminders,yes,https://example.com/acme/reminders,2026-12-18,Custom schedule
+Acme Invoices,Bill in several currencies,yes,https://example.com/acme/currencies,2026-12-18,Listed on pricing page
+Beta Billing,Take card payments,partial,https://example.com/beta/payments,2026-06-01,Through a partner
+Beta Billing,Send automatic reminders,unknown,,,Not mentioned publicly
+Beta Billing,Bill in several currencies,yes,,2026-12-18,Claimed in a review

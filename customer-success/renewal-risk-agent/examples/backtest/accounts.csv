@@ -1,0 +1,41 @@
+account,arr,renewal_date,forecast,last_contact,open_escalations,champion_left
+Mock account 01,80000,2026-09-15,Best Case,2026-06-08,0,no
+Mock account 02,118000,2026-07-02,Commit,2026-02-27,0,yes
+Mock account 03,29000,2026-09-13,Best Case,2026-04-22,0,no
+Mock account 04,105000,2026-01-26,Best Case,2025-10-12,0,yes
+Mock account 05,16000,2026-05-18,Commit,2026-01-07,0,no
+Mock account 06,103000,2026-08-13,Pipeline,2026-03-08,1,yes
+Mock account 07,72000,2026-01-01,Commit,2025-09-04,0,no
+Mock account 08,43000,2026-10-07,Best Case,2026-06-20,0,no
+Mock account 09,81000,2026-03-18,Pipeline,2025-11-21,2,no
+Mock account 10,74000,2026-09-12,Best Case,2026-05-21,1,no
+Mock account 11,20000,2026-03-30,Best Case,2025-12-01,1,no
+Mock account 12,64000,2026-02-10,Commit,2025-10-18,1,no
+Mock account 13,73000,2026-02-17,Best Case,2025-10-21,0,no
+Mock account 14,31000,2026-10-12,Commit,2026-06-25,1,yes
+Mock account 15,52000,2026-02-02,Pipeline,2025-10-22,1,no
+Mock account 16,30000,2026-06-08,Commit,2026-01-31,0,no
+Mock account 17,64000,2026-05-09,Commit,2025-12-22,1,no
+Mock account 18,17000,2026-10-27,Best Case,2026-07-05,2,no
+Mock account 19,84000,2026-04-04,Commit,2025-11-12,0,yes
+Mock account 20,22000,2026-06-12,Best Case,2026-03-10,1,yes
+Mock account 21,85000,2026-08-23,Pipeline,2026-04-09,1,no
+Mock account 22,54000,2026-10-26,Best Case,2026-06-05,1,no
+Mock account 23,85000,2026-06-20,Commit,2026-03-17,0,yes
+Mock account 24,69000,2026-09-03,Commit,2026-04-14,0,no
+Mock account 25,42000,2026-06-04,Commit,2026-02-12,0,no
+Mock account 26,59000,2026-10-27,Commit,2026-07-21,0,no
+Mock account 27,67000,2026-06-29,Pipeline,2026-02-08,2,no
+Mock account 28,101000,2026-06-18,Commit,2026-03-11,0,no
+Mock account 29,114000,2026-08-01,Pipeline,2026-03-07,1,yes
+Mock account 30,86000,2026-02-10,Best Case,2025-10-06,0,yes
+Mock account 31,86000,2026-10-29,Commit,2026-07-27,1,yes
+Mock account 32,118000,2026-09-04,Commit,2026-05-05,0,no
+Mock account 33,81000,2026-09-18,Best Case,2026-05-17,1,yes
+Mock account 34,114000,2026-05-19,Pipeline,2025-12-15,1,no
+Mock account 35,22000,2026-10-21,Pipeline,2026-07-16,2,no
+Mock account 36,97000,2026-07-31,Best Case,2026-03-02,1,yes
+Mock account 37,39000,2026-09-15,Best Case,2026-06-12,0,no
+Mock account 38,92000,2026-10-14,Best Case,2026-06-16,1,yes
+Mock account 39,69000,2026-04-07,Commit,2025-12-26,0,no
+Mock account 40,73000,2026-07-03,Commit,2026-02-20,0,no
