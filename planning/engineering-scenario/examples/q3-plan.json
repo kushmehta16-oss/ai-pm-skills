@@ -1,0 +1,155 @@
+{
+ "title": "Q3 engineering calculator (example)",
+ "settings": {
+  "engineers": 4,
+  "weeks": 12,
+  "overrun": 0,
+  "atRisk": 1200000,
+  "avgCustomer": 40000,
+  "employees": 52000,
+  "enrolled": 31200,
+  "eligible": 0.8
+ },
+ "items": [
+  {
+   "id": "cs",
+   "name": "Customer success walks five accounts through setup",
+   "short": "CS",
+   "effort": 0,
+   "maxEng": 1,
+   "value": 120000,
+   "stuck": 900,
+   "source": "No build",
+   "note": "No engineers needed"
+  },
+  {
+   "id": "import",
+   "name": "Bulk user import",
+   "short": "Import",
+   "effort": 4,
+   "maxEng": 2,
+   "value": 180000,
+   "stuck": 2400,
+   "source": "Engineering",
+   "note": "1 engineer, 4 weeks"
+  },
+  {
+   "id": "ledgerly",
+   "name": "Ledgerly integration",
+   "short": "Ledgerly",
+   "effort": 6,
+   "maxEng": 2,
+   "value": 150000,
+   "stuck": 1300,
+   "source": "Engineering",
+   "note": "Fictional accounting tool"
+  },
+  {
+   "id": "bookwise",
+   "name": "Bookwise integration",
+   "short": "Bookwise",
+   "effort": 6,
+   "maxEng": 2,
+   "value": 110000,
+   "stuck": 800,
+   "source": "Assumed",
+   "note": "Assumed to match Ledgerly"
+  },
+  {
+   "id": "csv",
+   "name": "Generic CSV export",
+   "short": "CSV",
+   "effort": 5,
+   "maxEng": 2,
+   "value": 200000,
+   "stuck": 0,
+   "source": "Assumed",
+   "note": "Alternative to both integrations",
+   "covers": [
+    "ledgerly",
+    "bookwise"
+   ]
+  },
+  {
+   "id": "sso",
+   "name": "SSO for one identity provider",
+   "short": "SSO",
+   "effort": 10,
+   "maxEng": 2,
+   "value": 360000,
+   "stuck": 0,
+   "source": "Engineering",
+   "note": "1 engineer, most of the quarter",
+   "group": "sso"
+  },
+  {
+   "id": "rsso",
+   "name": "SSO for any provider: extra weeks",
+   "short": "Any-provider SSO",
+   "effort": 8,
+   "plus": "sso",
+   "maxEng": 3,
+   "value": 480000,
+   "stuck": 0,
+   "source": "Assumed",
+   "note": "On top of single-provider SSO",
+   "group": "sso"
+  },
+  {
+   "id": "ai",
+   "name": "AI weekly summary",
+   "short": "AI summary",
+   "effort": 36,
+   "maxEng": 3,
+   "value": 0,
+   "stuck": 0,
+   "source": "Assumed",
+   "note": "No at-risk revenue shown"
+  }
+ ],
+ "proposals": [
+  {
+   "name": "1. Onboarding fixes only",
+   "confidence": 0.8,
+   "items": [
+    "cs",
+    "import",
+    "ledgerly",
+    "bookwise"
+   ]
+  },
+  {
+   "name": "2. Onboarding + any-provider SSO",
+   "confidence": 0.6,
+   "items": [
+    "cs",
+    "import",
+    "rsso",
+    "ledgerly"
+   ]
+  },
+  {
+   "name": "3. Onboarding + single-provider SSO",
+   "confidence": 0.65,
+   "items": [
+    "cs",
+    "import",
+    "sso",
+    "ledgerly",
+    "bookwise"
+   ],
+   "start": true
+  },
+  {
+   "name": "3b. Proposal 3 with CSV export",
+   "confidence": 0.5,
+   "conditional": "If engineering confirms",
+   "items": [
+    "cs",
+    "import",
+    "sso",
+    "csv"
+   ]
+  }
+ ]
+}

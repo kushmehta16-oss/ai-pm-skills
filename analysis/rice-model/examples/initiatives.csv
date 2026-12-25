@@ -1,0 +1,6 @@
+initiative,reach,value,confidence,engineers,weeks,effort_source,depends_on,reach_basis,impact_tier,impact_evidence
+SSO for enterprise accounts,8,960000,50%,1,10,engineering,,3 renewing customers plus 5 pipeline deals that list SSO,10,"Two renewals name SSO as a condition, but their users activate as often as others"
+Bulk user import,14,420000,80%,1,4,engineering,,Customers onboarding more than 200 users this quarter,100,0 of 31 large onboardings finished in under 30 days without support help
+Clearer pending-status emails,20,300000,50%,1,2,engineering,,Customers with open onboarding tickets,10,"410 'where is my access' tickets last quarter, but emails explain the delay without fixing it"
+Accounting integration,6,270000,80%,2,6,engineering,Bulk user import,Customers on the two most-requested accounting tools,100,0 of 58 invoice exports matched without manual fixes
+AI weekly summary,40,1800000,20%,3,12,assumed,,All active customers (generous),1,Requested in 6% of survey comments; no measured effect on retention

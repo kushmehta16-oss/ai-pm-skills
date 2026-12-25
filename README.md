@@ -13,9 +13,14 @@ flowchart LR
   J[competitor-analysis] --> C
   K[peer-benchmarking] --> C
   L[funnel-decomposition] --> C
-  C --> D[product-brief]
+  N[data-analyst] --> C
+  C --> R[rice-model]
+  R --> D[product-brief]
+  S[engineering-scenario] --> R
+  D --> Q[new-evidence]
   M[renewal-risk-agent] --> D
   D --> E[work-breakdown]
+  D --> P[prd-jira]
   E --> F[Build]
   F --> G[help-centre-article]
   F --> H[conversation-summary]
@@ -41,13 +46,24 @@ Each has a runnable script and an example built on invented data.
 | [peer-benchmarking](analysis/peer-benchmarking) | Ranks an account against its peers and shows the gap to the median | Python |
 | [competitor-analysis](analysis/competitor-analysis) | Builds a capability matrix where every cell has a source and a date | Python, web search |
 | [funnel-decomposition](analysis/funnel-decomposition) | Splits a change in sign-ups into traffic and conversion effects | Python |
+| [data-analyst](analysis/data-analyst) | Profiles an export, separates signal from noise and reports what the evidence supports | Python |
 | [kaggle-dataset-explorer](analysis/kaggle-dataset-explorer) | Downloads a Kaggle dataset, profiles it and suggests product questions | Python, Kaggle token |
+
+### 🧮 Planning
+Runnable models with invented example data.
+
+| Skill | What it does | Needs |
+|---|---|---|
+| [rice-model](analysis/rice-model) | Scores initiatives with RICE twice, by money and by strength of evidence, and tests whether the ranking survives estimate error | Python |
+| [engineering-scenario](planning/engineering-scenario) | What-if model for engineering capacity: change estimates or team size and see which proposal still holds | Node.js |
+| [new-evidence](planning/new-evidence) | Checks whether new information changes a decision already made, and says what to tell people | None |
 
 ### 🧩 Delivery
 | Skill | What it does | Needs |
 |---|---|---|
 | [product-brief](delivery/product-brief) | Researches a problem and drafts a six-section brief | Web search, Notion |
 | [work-breakdown](delivery/work-breakdown) | Turns a brief into epics, stories and sub-tasks | Notion, Jira |
+| [prd-jira](delivery/prd-jira) | Turns a PRD section into Jira stories that match the epic's existing format | Notion, Jira |
 | [help-centre-article](delivery/help-centre-article) | Writes user docs limited to what actually shipped | Notion |
 
 ### 📊 Insights

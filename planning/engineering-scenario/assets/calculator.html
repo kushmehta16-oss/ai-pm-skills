@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>__TITLE__</title>
+<meta name="claude:search" content="A what-if calculator for engineering capacity. Change the number of engineers, weeks left, or the estimate for each piece of work, and see which proposal covers the most revenue and what gets cut. Horizontal bars compare each plan with the weeks available.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap">
+<style>
+/* VOICE work
+   IDEA a scaled drawing: each plan's work laid end to end against the weeks available
+   PICTURE the bars and the capacity line
+   COLOUR white, black, concrete, yellow on the best plan
+   LAYOUT title, controls, bars, then the estimates table */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f3f2ee);--mute:light-dark(#555550,#b5b4ae);--con:light-dark(#d8d8d4,#4a4a47);--pale:light-dark(#f1f1ee,#262624);--line:light-dark(#b9b9b3,#5c5c58);--yel:#ffe600;--bad:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+main{max-width:1180px;margin:auto;padding:28px max(4vw,16px) 56px}
+h1{font-size:clamp(28px,4vw,42px);font-weight:500;line-height:1.08;letter-spacing:-.02em;margin:0;text-wrap:balance}
+h2{font-size:24px;font-weight:500;margin:44px 0 4px}
+p{margin:6px 0;max-width:70ch}
+.mute,small{color:var(--mute);font-size:14px}
+.ctl{display:grid;grid-template-columns:150px 150px minmax(0,1fr);gap:20px;background:var(--pale);padding:16px 18px;margin:20px 0 12px;align-items:end}
+label{display:block;font-size:14px;font-weight:500}
+input[type=number]{font:inherit;width:100%;height:44px;padding:0 10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;accent-color:var(--ink);margin:0}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--ink);margin:0}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.pre{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:15px;min-height:44px;padding:0 14px;background:var(--bg);color:var(--ink);border:1px solid var(--line);cursor:pointer}
+button:hover{background:var(--pale)}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.row{padding:16px 0 14px;border-top:1px solid var(--line)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 20px;align-items:baseline}
+.top b{font-size:18px}
+.top strong{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.bar{position:relative;height:48px;background:var(--pale);margin:8px 0}
+.bk{position:absolute;top:0;bottom:0;background:var(--con);border-right:2px solid var(--bg);display:flex;align-items:center;padding:0 6px;font-size:13px;overflow:hidden;white-space:nowrap}
+.best .bk{background:var(--yel);color:#111}
+.bk.x,.best .bk.x{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--con) 6px 8px);color:var(--bad)}
+.cap{position:absolute;top:-6px;bottom:-6px;width:3px;margin-left:-1px;background:var(--ink)}
+.tag{background:var(--yel);color:#111;font-size:13px;font-weight:700;padding:2px 8px;margin-left:8px;white-space:nowrap}
+.tag.if{background:none;color:var(--ink);border:1px solid var(--ink)}
+.cut{color:var(--bad);font-weight:500}
+table{border-collapse:collapse;width:100%;margin-top:12px}
+th{font-size:14px;text-align:left;font-weight:500;color:var(--mute);border-bottom:2px solid var(--ink);padding:6px 10px 6px 0;vertical-align:bottom}
+td{border-bottom:1px solid var(--line);padding:8px 10px 8px 0;vertical-align:middle}
+td small{display:block}
+td:nth-child(2),td:nth-child(3){width:130px}
+td:nth-child(4),th:nth-child(4){width:80px;text-align:center}
+@media(max-width:600px){.ctl{grid-template-columns:1fr 1fr}.ctl>div:last-child{grid-column:1/-1}td:nth-child(2),td:nth-child(3){width:84px}td:nth-child(4),th:nth-child(4){width:48px}td,th{padding-right:6px}input[type=number]{padding:0 6px}}
+</style></head><body><main>
+<h1 id="finding" aria-live="polite">Engineering calculator</h1>
+<div class="ctl">
+<div><label for="eng">Engineers</label><input id="eng" type="number" min="0" max="20" step="1"></div>
+<div><label for="wk">Weeks to build</label><input id="wk" type="number" min="0" max="26" step="0.5"></div>
+<div><label for="ov">Work takes <span id="ovt"></span></label><input id="ov" type="range" min="-50" max="100" step="5"></div>
+</div>
+<div class="pre" id="pre"></div>
+<h2 id="caph"></h2>
+<p class="mute">Each block is a piece of work, built left to right. The black line is the time available. Striped work doesn't fit.</p>
+<div id="rows"></div>
+<h2>Change the estimates</h2>
+<p class="mute">Weeks are engineer-weeks, so two engineers for three weeks is 6. Tick work to add it to "Your plan".</p>
+<table><thead><tr><th>Work</th><th>Weeks</th><th>Revenue (£k)</th><th>Your plan</th></tr></thead><tbody id="items"></tbody></table>
+<p class="mute" style="margin-top:16px">Your plan builds in the order listed. An item that replaces others can't be ticked with them. Revenue covered is revenue the work addresses, not revenue guaranteed.</p>
+</main><script>
+/*ENGINE*/
+{
+const base=/*DATA*/;
+const $=id=>document.getElementById(id),copy=o=>JSON.parse(JSON.stringify(o));
+const k=n=>'£'+Math.round(n/1000)+'k',f=n=>String(+n.toFixed(1));
+const E=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const best3=(base.proposals.find(p=>p.start)||base.proposals[0]).items;
+let d=copy(base),mine=new Set(best3);
+const val=(el,max)=>{const n=parseFloat(el.value);return Number.isFinite(n)?Math.min(max,Math.max(0,n)):0};
+const presets=[['Base estimates',{}],['25% longer',{overrun:25}],['50% longer',{overrun:50}],['Lose two engineers',{engineers:2}],['Start two weeks late',{weeks:base.settings.weeks-2}]];
+function plan(){const o=d.items.filter(i=>mine.has(i.id));o.sort((a,b)=>(b.group?1:0)-(a.group?1:0));return{name:'Your plan',confidence:.65,items:o.map(i=>i.id)}}
+function inputs(){
+ $('items').innerHTML=d.items.map(i=>`<tr><td>${E(i.name)}<small>${E(i.note)}</small></td><td><input type="number" id="w-${i.id}" aria-label="Weeks for ${E(i.name)}" min="0" step="0.5" value="${i.effort}"></td><td><input type="number" id="v-${i.id}" aria-label="Revenue for ${E(i.name)}" min="0" step="1" value="${+(i.value/1000).toFixed(1)}"></td><td><input type="checkbox" id="c-${i.id}" aria-label="Add ${E(i.name)} to your plan"${mine.has(i.id)?' checked':''}></td></tr>`).join('');
+ for(const i of d.items){
+  $('w-'+i.id).oninput=e=>{i.effort=val(e.target,500);draw()};
+  $('v-'+i.id).oninput=e=>{i.value=val(e.target,99999)*1000;draw()};
+  $('c-'+i.id).onchange=e=>{e.target.checked?mine.add(i.id):mine.delete(i.id);if(e.target.checked&&i.group)for(const o of d.items)if(o!==i&&o.group===i.group){mine.delete(o.id);$('c-'+o.id).checked=false}if(e.target.checked)for(const o of d.items){const clash=(i.covers||[]).includes(o.id)||(o.covers||[]).includes(i.id);if(clash){mine.delete(o.id);$('c-'+o.id).checked=false}}draw()};
+ }
+ ctl();
+}
+function ctl(){$('eng').value=d.settings.engineers;$('wk').value=d.settings.weeks;$('ov').value=d.settings.overrun}
+function draw(){
+ const s=d.settings,cmp=compare(d),b=cmp.best,cap=s.engineers*s.weeks,mineR={...score(d,plan()),slack:slack(d,plan()),mine:1};
+ const rows=[...cmp.rows,mineR],top=Math.max(cap,...rows.map(r=>r.need),1)*1.02;
+ const main=cmp.rows.filter(r=>!r.conditional),ties=main.filter(r=>Math.abs(r.value-b.value)<1);
+ $('finding').textContent=ties.length===main.length?`All proposals cover ${k(b.value)}`:ties.length>1?`Proposal ${b.name[0]} covers ${k(b.value)}, with the most room for delays`:`Proposal ${b.name[0]} covers the most revenue: ${k(b.value)}`;
+ $('caph').textContent=`${f(cap)} engineer-weeks available`;
+ $('ovt').textContent=s.overrun===0?'as long as estimated':Math.abs(s.overrun)+'% '+(s.overrun>0?'longer':'less time');
+ [...$('pre').children].forEach((x,n)=>{const p={...base.settings,...presets[n]&&presets[n][1]};if(presets[n])x.setAttribute('aria-pressed',['engineers','weeks','overrun'].every(q=>p[q]===s[q])&&(n>0||JSON.stringify(d.items)===JSON.stringify(base.items)))});
+ $('rows').innerHTML=rows.map(r=>{
+  let at=0;const bk=(i,x)=>{const w=i.weeks/top*100,h=`<div class="bk${x?' x':''}" style="left:${at}%;width:${w}%" title="${E(i.name)}: ${f(i.weeks)} weeks">${w>i.short.length*1.05+2&&!x?E(i.short):''}</div>`;at+=w;return i.weeks?h:''};
+  const bars=r.built.map(i=>bk(i)).join('')+r.cut.map(i=>bk(i,1)).join('');
+  const cut=r.cut.length?`<span class="cut">Cut: ${r.cut.map(c=>E(c.short)+(c.why==='no room'?'':' ('+E(c.why)+')')).join(', ')}.</span> `:'';
+  const sl=r.slack<0?'':r.full?` All its work can take up to ${r.slack}% longer than the estimates below before revenue is lost.`:'';
+  return `<div class="row${r.name===b.name?' best':''}"><div class="top"><span><b>${E(r.name)}</b>${r.name===b.name?'<span class="tag">Best</span>':r.conditional?`<span class="tag if">${E(r.conditional)}</span>`:''}</span><strong>${k(r.value)}</strong></div><div class="bar">${bars}<div class="cap" style="left:${cap/top*100}%"></div></div><small>${cut}Uses ${f(r.used)} weeks, ${f(r.spare)} spare. Adoption ${(r.adoption*100).toFixed(1)}%. RICE ${r.rice.toFixed(2)}.${sl}</small></div>`}).join('');
+}
+$('pre').innerHTML=presets.map(p=>`<button type="button">${E(p[0])}</button>`).join('')+'<button type="button" id="copy">Copy results</button>';
+presets.forEach((p,n)=>{$('pre').children[n].onclick=()=>{if(n===0){d=copy(base);mine=new Set(best3);inputs()}else{for(const q of['engineers','weeks','overrun'])d.settings[q]=p[1][q]??base.settings[q];ctl()}draw()}});
+$('copy').onclick=async()=>{const t=[...compare(d).rows,score(d,plan())].map(r=>`${r.name}: ${k(r.value)}, ${f(r.used)} of ${f(r.cap)} weeks${r.cut.length?', cut '+r.cut.map(c=>c.short).join(', '):''}`).join('\n');try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch{$('copy').textContent='Couldn’t copy'}setTimeout(()=>$('copy').textContent='Copy results',1500)};
+$('eng').oninput=e=>{d.settings.engineers=val(e.target,20);draw()};
+$('wk').oninput=e=>{d.settings.weeks=val(e.target,26);draw()};
+$('ov').oninput=e=>{d.settings.overrun=+e.target.value;draw()};
+inputs();draw();
+}
+</script></body></html>
