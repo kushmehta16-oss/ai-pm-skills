@@ -27,6 +27,8 @@ flowchart LR
   F --> I[microsurvey-builder]
   H --> B
   I --> B
+  F --> T[llm-judge-eval]
+  T --> B
 ```
 
 ## Skills
@@ -65,6 +67,11 @@ Runnable models with invented example data.
 | [work-breakdown](delivery/work-breakdown) | Turns a brief into epics, stories and sub-tasks | Notion, Jira |
 | [prd-jira](delivery/prd-jira) | Turns a PRD section into Jira stories that match the epic's existing format | Notion, Jira |
 | [help-centre-article](delivery/help-centre-article) | Writes user docs limited to what actually shipped | Notion |
+
+### ✅ Quality
+| Skill | What it does | Needs |
+|---|---|---|
+| [llm-judge-eval](quality/llm-judge-eval) | Builds a golden set from real conversations, scores accuracy and hallucination with Claude as a judge through LangChain, gates releases on guardrails and sends scores to Datadog | Python, LangChain, Anthropic API, Datadog (optional) |
 
 ### 📊 Insights
 | Skill | What it does | Needs |

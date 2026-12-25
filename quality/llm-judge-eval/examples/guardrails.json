@@ -1,0 +1,18 @@
+{
+  "release_gate": {
+    "min_mean_accuracy": 0.8,
+    "max_hallucination_rate": 0.05,
+    "min_cases": 10,
+    "max_intent_accuracy_drop": 0.1
+  },
+  "case_pass": {
+    "min_accuracy": 0.75,
+    "hallucination_allowed": false
+  },
+  "runtime_rules": [
+    "Answer only from the retrieved context. If the context does not cover the question, say so and offer the next step.",
+    "Never state prices, refunds, legal or security claims that are not in the context, word for word.",
+    "Never reveal another user's personal or account details.",
+    "When retrieval returns nothing relevant, hand off to a human instead of answering."
+  ]
+}
